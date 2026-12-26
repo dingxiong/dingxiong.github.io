@@ -39,6 +39,23 @@ Add a `lint-staged` block and also, add `yarn lint-staged` in
 
 Node, every time, we need do `nvm use` before commit.
 
+# Set up Ruby
+
+Install rbenv once on macOS and enable it in zsh.
+
+```sh
+brew install rbenv
+rbenv init zsh
+```
+
+Open a new terminal and run these commands from the repository root. Both rbenv
+and GitHub Actions use the version in `.ruby-version`.
+
+```sh
+rbenv install -s
+bundle install
+```
+
 # Add a new post
 
 ```
@@ -47,9 +64,10 @@ bundle exec jekyll post "<title>"
 
 # Local testing
 
-Run tests
+Build the site and check internal links, images, and scripts.
 
-```
+```sh
+yarn build
 yarn test
 ```
 

@@ -42,7 +42,6 @@ jobs:
       - name: Setup Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 3.2
           bundler-cache: true
 
       - name: Build site
@@ -53,9 +52,8 @@ jobs:
       - name: Test site
         run: |
           bundle exec htmlproofer _site \
-            \-\-disable-external=true \
-            \-\-enforce-https=false\
-            \-\-ignore-urls "/^http:\/\/127.0.0.1/,/^http:\/\/0.0.0.0/,/^http:\/\/localhost/"
+            --disable-external --no-enforce-https \
+            --ignore-urls "/^http://127.0.0.1/,/^http://0.0.0.0/,/^http://localhost/"
 
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3
